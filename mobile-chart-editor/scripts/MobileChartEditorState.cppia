@@ -3597,7 +3597,7 @@ CPPIA
 4 _slc
 8 _lastErr
 10 getTempDir
-100
+99
 0 
 22 MobileChartEditorState
 24 funkin.ui.MusicBeatState
@@ -3697,7 +3697,6 @@ CPPIA
 25 funkin.util.FileWriteMode
 16 haxe.io.Encoding
 21 funkin.play.song.Song
-20 funkin.util.FileUtil
 3
 CLASS 1 2 0 
 513
@@ -45752,14 +45751,10 @@ FUNCTION 0 0 2625  3 0
 						VARDECLI 692 316631 0 10  10 
 2	7571					i 0 
 2	7571				WHILE 1
-2	7571					&& 
-2	7571						< 
-2	7571							VAR 316631
-2	7571							FLINK 6  662 
-2	7571								VAR 316608
-2	7571						< 
-2	7571							VAR 316631 
-2	7571							i 100 
+2	7571					< 
+2	7571						VAR 316631
+2	7571						FLINK 6  662 
+2	7571							VAR 316608
 2	7571					BLOCK  14
 2	7571						TVARS 1
 								VARDECLI 937 316621 0 10  10 
@@ -46390,7 +46385,7 @@ FUNCTION 0 0 2731  9 1 1627 0 16
 2	7677				BLOCK  2
 2	7678					TVARS 1
 							VARDECLI 714 316542 0 15  69 
-2	7678						CALLSTATIC 99  913 1 
+2	7678						CALLSTATIC 54  913 1 
 2	7678							VAR 316541
 2	7679					IF 
 2	7679						&& 
@@ -46422,7 +46417,7 @@ FUNCTION 0 0 2732  5 1 2733 0 16
 2	7689				BLOCK  3
 2	7690					TVARS 1
 							VARDECLI 2735 316376 0 15  69 
-2	7690						CALLSTATIC 99  913 1 
+2	7690						CALLSTATIC 54  913 1 
 2	7690							VAR 316374
 2	7691					IF 
 2	7691						|| 
@@ -46535,7 +46530,7 @@ FUNCTION 0 0 2737  3 1 1627 0 16
 2	7710				VAR 316370
 2	7711			TRY  1
 2	7711				BLOCK  1
-2	7711					CALLSTATIC 99  2739 2 
+2	7711					CALLSTATIC 54  2739 2 
 2	7711						VAR 316373
 2	7711						+ 
 2	7711							VAR 316370
@@ -46581,7 +46576,7 @@ FUNCTION 0 0 2665  5 0
 2	7723									BLOCK  1
 2	7723										SET 
 2	7723											VAR 316536
-2	7723											CALLSTATIC 99  2741 1 
+2	7723											CALLSTATIC 54  2741 1 
 2	7723												VAR 316535
 											626 357150 0 15 
 2	7723									BLOCK  2
@@ -60057,13 +60052,13 @@ FUNCTION 0 0 3174  3 3 2371 0 16  3175 0 16  3176 0 16
 2	9460										BLOCK  6
 2	9461											TRY  1
 2	9461												BLOCK  1
-2	9461													CALLSTATIC 99  3181 1 
+2	9461													CALLSTATIC 54  3181 1 
 2	9461														VAR 316353
 														611 357363 0 15 
 2	9461												BLOCK  1
 2	9461													BLOCK  1
 2	9461														NULL 
-2	9462											CALLSTATIC 99  3182 3 
+2	9462											CALLSTATIC 54  3182 3 
 2	9462												VAR 316353
 2	9462												VAR 316351
 2	9462												FENUM 96  2297 
@@ -60286,7 +60281,7 @@ FUNCTION 0 0 3195  9 1 758 0 16
 2	9546						TRY  1
 2	9546							BLOCK  1
 2	9546								IF 
-2	9546									CALLSTATIC 99  3196 1 
+2	9546									CALLSTATIC 54  3196 1 
 2	9546										+ 
 2	9546											VAR 316318
 2	9546											VAR 316317
@@ -61017,13 +61012,13 @@ FUNCTION 0 0 2893  3 0
 2	9698										BLOCK  5
 2	9699											TRY  1
 2	9699												BLOCK  1
-2	9699													CALLSTATIC 99  3181 1 
+2	9699													CALLSTATIC 54  3181 1 
 2	9699														VAR 317058
 														626 357384 0 15 
 2	9699												BLOCK  1
 2	9699													BLOCK  1
 2	9699														NULL 
-2	9700											CALLSTATIC 99  3182 3 
+2	9700											CALLSTATIC 54  3182 3 
 2	9700												VAR 317058
 2	9700												VAR 317054
 2	9700												FENUM 96  2297 
