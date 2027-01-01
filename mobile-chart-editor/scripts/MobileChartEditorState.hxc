@@ -5,7 +5,7 @@ import flixel.addons.transition.FlxTransitionableState;
 import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.group.FlxGroup;
 import flixel.text.FlxText;
-import flixel.text.FlxTextBorderStyle;
+import flixel.text.FlxText.FlxTextBorderStyle;
 import funkin.Conductor;
 import funkin.Paths;
 import funkin.assets.Assets;
@@ -7171,6 +7171,22 @@ class MobileChartEditorState extends MusicBeatState
     return value != null && value.toLowerCase().indexOf(songSearch.toLowerCase()) >= 0;
   }
 
+  function loadSongListEntryName(entry:Dynamic):String
+  {
+    if (entry == null || entry.nameLoaded) return entry == null ? '' : Std.string(entry.name);
+    entry.nameLoaded = true;
+    try
+    {
+      var metadata:Dynamic = SongRegistry.instance.parseEntryData(Std.string(entry.id));
+      if (metadata != null && metadata.songName != null && Std.string(metadata.songName) != '')
+      {
+        entry.name = Std.string(metadata.songName);
+      }
+    }
+    catch (e:Dynamic) {}
+    return Std.string(entry.name);
+  }
+
   function pollSongSearch():Void
   {
     if (!songListOpen || songSearchField == null) return;
@@ -7228,24 +7244,7 @@ class MobileChartEditorState extends MusicBeatState
           for (sid in ids)
           {
             if (sid == null || sid == '') continue;
-            var disp:String = '';
-            try
-            {
-              // Read lightweight metadata; fetching Song constructs the full chart entry.
-              var sd:Dynamic = null;
-              try { sd = SongRegistry.instance.parseEntryData(sid); } catch (ef0:Dynamic) { sd = null; }
-              if (sd != null)
-              {
-                try
-                {
-                  if (sd.songName != null && Std.string(sd.songName) != '') disp = Std.string(sd.songName);
-                }
-                catch (e0:Dynamic) {}
-              }
-            }
-            catch (e2:Dynamic) {}
-            if (disp == '') disp = sid;
-            songListEntries.push({ id: sid, name: disp });
+            songListEntries.push({ id: sid, name: sid, nameLoaded: false });
           }
         }
       }
@@ -7453,7 +7452,14 @@ class MobileChartEditorState extends MusicBeatState
     var shownSongs:Array<Int> = [];
     for (si in 0...songListEntries.length)
     {
-      if ((matchesSongSearch(songListEntries[si].name) || matchesSongSearch(songListEntries[si].id)) && shownSongs.length < 100) shownSongs.push(si);
+      var ent:Dynamic = songListEntries[si];
+      var entryName:String = Std.string(ent.name);
+      var entryId:String = Std.string(ent.id);
+      if (songSearch != '' && !ent.nameLoaded && !matchesSongSearch(entryId))
+      {
+        entryName = loadSongListEntryName(ent);
+      }
+      if ((matchesSongSearch(entryName) || matchesSongSearch(entryId)) && shownSongs.length < 100) shownSongs.push(si);
     }
     var contentH:Float = Math.max(rowH, shownSongs.length * rowH);
     var hasScroll:Bool = contentH > viewH + 1.0;
@@ -7491,7 +7497,7 @@ class MobileChartEditorState extends MusicBeatState
       lt.scrollFactor.set(0, 0);
       attachCam(lt, uiCam);
       songListGroup.add(lt);
-      songListClipItems.push({ obj: lt, baseY: sy + 4, h: 16 });
+      songListClipItems.push({ obj: lt, baseY: sy + 4, h: 16, entryIndex: i });
       songListBtns.push({ id: 'sl_pick_' + i, x: songListViewX, y: sy, baseY: sy, w: songListViewW, h: rowH, fixed: false, list: 'song' });
       sy += rowH;
     }
@@ -7518,6 +7524,18 @@ class MobileChartEditorState extends MusicBeatState
     for (ci in songListClipItems)
     {
       applyClippedItem(ci, songListViewX, songListViewY, songListViewW, songListViewH, songListScrollY);
+      if (ci.entryIndex != null)
+      {
+        var itemY:Float = ci.baseY - songListScrollY;
+        if (itemY + ci.h >= songListViewY && itemY <= songListViewY + songListViewH)
+        {
+          var entry:Dynamic = songListEntries[Std.int(ci.entryIndex)];
+          if (!entry.nameLoaded)
+          {
+            ci.obj.text = fitLabelText(loadSongListEntryName(entry), songListViewW - 12, 6.2);
+          }
+        }
+      }
     }
     for (sb in songListBtns)
     {
